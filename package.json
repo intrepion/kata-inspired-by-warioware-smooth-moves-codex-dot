@@ -5,7 +5,8 @@
   "scripts": {
     "typecheck": "tsc --noEmit",
     "build": "tsc -p tsconfig.json",
-    "test": "node --check game.js && node --test tests/*.test.cjs"
+    "test": "node --check game.js && node --test tests/*.test.cjs",
+    "coverage": "node tools/coverage/run.cjs"
   },
   "devDependencies": {
     "typescript": "5.9.3"
