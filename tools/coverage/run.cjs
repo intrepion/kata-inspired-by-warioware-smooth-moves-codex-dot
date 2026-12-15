@@ -50,7 +50,7 @@ if (process.env.SMOOTH_MOVES_COVERAGE_DIR) {
     }
     instrumenter.instrumentSync(source, filename);
     const map = createCoverageMap({ [filename]: instrumenter.lastFileCoverage() });
-    const run = spawnSync(process.execPath, ['--require', __filename, '--test', 'tests/game.test.cjs', 'tests/motion.test.cjs', 'tests/startup.test.cjs', 'tests/round-journey.test.cjs'],
+    const run = spawnSync(process.execPath, ['--require', __filename, '--test', 'tests/game.test.cjs', 'tests/motion.test.cjs', 'tests/startup.test.cjs', 'tests/round-journey.test.cjs', 'tests/edge-cases.test.cjs'],
       { cwd: root, stdio: 'inherit', env: { ...process.env, SMOOTH_MOVES_COVERAGE_DIR: out } });
     if (run.error) throw run.error;
     if (run.status !== 0) throw new Error('Smooth Moves tests failed.');
@@ -64,6 +64,9 @@ if (process.env.SMOOTH_MOVES_COVERAGE_DIR) {
       map.merge(raw);
     }
     if (!observed) throw new Error('No authored source counters observed.');
+    if (process.env.SMOOTH_MOVES_COVERAGE_JSON) {
+      fs.writeFileSync(process.env.SMOOTH_MOVES_COVERAGE_JSON, JSON.stringify(map.toJSON()));
+    }
     for (const kind of ['lines', 'branches']) {
       const { covered, total } = map.getCoverageSummary()[kind];
       console.log(`First-party app ${kind}: ${covered}/${total} (${(100 * covered / total).toFixed(2)}%)`);
